@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-2910-deu-vda
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.vdaautomotiverulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-2910-deu-vda")
+  (:iri-base "https://itonami.cloud/ns/vda-automotive-rule-catalog#")
+
+  (class :vda-automotive-rule-catalog/VdaRegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/ruleCode :vda-automotive-rule-catalog/ruleTitle :vda-automotive-rule-catalog/ruleBody :vda-automotive-rule-catalog/effectiveDate :vda-automotive-rule-catalog/revisionCount :vda-automotive-rule-catalog/isMandatory])
+    (:invariant "A VdaRegulatoryRule must originate from exactly one VdaGovernanceCommittee and cannot be modified outside the revision history chain.")
+    (:meaning "source-authority"))
+
+  (class :vda-automotive-rule-catalog/VdaMemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/orgName :vda-automotive-rule-catalog/membershipTier :vda-automotive-rule-catalog/joinedDate :vda-automotive-rule-catalog/annualRevenue :vda-automotive-rule-catalog/isCompliant])
+    (:invariant "A VdaMemberOrganization is bound by all VdaRegulatoryRules linked via ruleGovernsOrganization where isMandatory is true.")
+    (:meaning "obligation-binding"))
+
+  (class :vda-automotive-rule-catalog/ComplianceAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/auditDate :vda-automotive-rule-catalog/auditScope :vda-automotive-rule-catalog/findingsCount :vda-automotive-rule-catalog/severityScore :vda-automotive-rule-catalog/isClosed])
+    (:invariant "A ComplianceAuditRecord cannot transition to isClosed=true while findingsCount > 0 and no remediation evidence exists.")
+    (:meaning "state-transition"))
+
+  (class :vda-automotive-rule-catalog/RuleRevisionHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/revisionNumber :vda-automotive-rule-catalog/revisionDate :vda-automotive-rule-catalog/changeSummary :vda-automotive-rule-catalog/authorCommittee])
+    (:invariant "Every VdaRegulatoryRule must be linked to at least one IsicClassificationNode with isicCode matching the parent blueprint ISIC 2910.")
+    (:meaning "classification-constraint"))
+
+  (class :vda-automotive-rule-catalog/IsicClassificationNode
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/isicCode :vda-automotive-rule-catalog/isicDescription :vda-automotive-rule-catalog/parentCode :vda-automotive-rule-catalog/linkedRuleCount])
+    (:invariant "Revision numbers in RuleRevisionHistory must be strictly monotonically increasing per parent rule with no gaps.")
+    (:meaning "ordering-invariant"))
+
+  (class :vda-automotive-rule-catalog/VdaGovernanceCommittee
+    (:extends [:kotoba/Resource])
+    (:implements [:vda-automotive-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :vda-automotive-rule-catalog/entityId)
+    (:required [:vda-automotive-rule-catalog/entityId :vda-automotive-rule-catalog/committeeName :vda-automotive-rule-catalog/committeeScope :vda-automotive-rule-catalog/foundedDate :vda-automotive-rule-catalog/memberCount :vda-automotive-rule-catalog/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A committee within VDA responsible for developing, reviewing, and publishing regulatory rules."))
+
+  (relation :vda-automotive-rule-catalog/ruleGovernsOrganization
+    (:from :vda-automotive-rule-catalog/VdaRegulatoryRule)
+    (:to :vda-automotive-rule-catalog/VdaMemberOrganization)
+    (:foreign-key :vda-automotive-rule-catalog/entityId))
+
+  (relation :vda-automotive-rule-catalog/organizationSubjectToAudit
+    (:from :vda-automotive-rule-catalog/VdaMemberOrganization)
+    (:to :vda-automotive-rule-catalog/ComplianceAuditRecord)
+    (:foreign-key :vda-automotive-rule-catalog/entityId))
+
+  (relation :vda-automotive-rule-catalog/ruleHasRevision
+    (:from :vda-automotive-rule-catalog/VdaRegulatoryRule)
+    (:to :vda-automotive-rule-catalog/RuleRevisionHistory)
+    (:foreign-key :vda-automotive-rule-catalog/entityId))
+
+  (relation :vda-automotive-rule-catalog/classificationContainsRule
+    (:from :vda-automotive-rule-catalog/IsicClassificationNode)
+    (:to :vda-automotive-rule-catalog/VdaRegulatoryRule)
+    (:foreign-key :vda-automotive-rule-catalog/entityId))
+
+  (relation :vda-automotive-rule-catalog/committeeOverseesRule
+    (:from :vda-automotive-rule-catalog/VdaGovernanceCommittee)
+    (:to :vda-automotive-rule-catalog/VdaRegulatoryRule)
+    (:foreign-key :vda-automotive-rule-catalog/entityId))
+
+  (action :vda-automotive-rule-catalog/publish-regulatory-rule
+    (:target :vda-automotive-rule-catalog/VdaRegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new VDA regulatory rule and sets its effective date."))
+
+  (action :vda-automotive-rule-catalog/record-compliance-audit
+    (:target :vda-automotive-rule-catalog/ComplianceAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new compliance audit record for a member organization."))
+
+  (action :vda-automotive-rule-catalog/revise-rule-provision
+    (:target :vda-automotive-rule-catalog/RuleRevisionHistory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new revision entry to a rule's revision history."))
+
+  (action :vda-automotive-rule-catalog/register-member-organization
+    (:target :vda-automotive-rule-catalog/VdaMemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new automotive industry organization as a VDA member."))
+
+  (action :vda-automotive-rule-catalog/close-audit-findings
+    (:target :vda-automotive-rule-catalog/ComplianceAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks all open findings in an audit record as remediated and closes the audit."))
+
+)
