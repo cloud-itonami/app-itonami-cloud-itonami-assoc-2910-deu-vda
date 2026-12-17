@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VdaMemberOrganization } from './VdaMemberOrganization.js';
-import type { RuleRevisionHistory } from './RuleRevisionHistory.js';
-import type { IsicClassificationNode } from './IsicClassificationNode.js';
-import type { VdaGovernanceCommittee } from './VdaGovernanceCommittee.js';
+import type { Assoc2910DeuVdaSchemeEntry } from './Assoc2910DeuVdaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VdaRegulatoryRule {
+export namespace Assoc2910DeuVdaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'revisionCount'
-    | 'ruleBody'
-    | 'ruleCode'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly classificationNode: $SingleLinkAccessor<IsicClassificationNode>;
-    readonly governedOrganizations: VdaMemberOrganization.ObjectSet;
-    readonly overseeingCommittee: $SingleLinkAccessor<VdaGovernanceCommittee>;
-    readonly revisionRecords: RuleRevisionHistory.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc2910DeuVdaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +52,9 @@ export namespace VdaRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,33 +70,39 @@ export namespace VdaRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionCount'
+     *   display name: 'ReceiptId'
      */
-    readonly revisionCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleBody'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleBody: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RootCid'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace VdaRegulatoryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VdaRegulatoryRule, VdaRegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc2910DeuVdaReceipt, Assoc2910DeuVdaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VdaRegulatoryRule.Props = keyof VdaRegulatoryRule.Props,
-  > = $Osdk.Instance<VdaRegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc2910DeuVdaReceipt.Props = keyof Assoc2910DeuVdaReceipt.Props,
+  > = $Osdk.Instance<Assoc2910DeuVdaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VdaRegulatoryRule.Props = keyof VdaRegulatoryRule.Props,
+    K extends keyof Assoc2910DeuVdaReceipt.Props = keyof Assoc2910DeuVdaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VdaRegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc2910DeuVdaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VdaRegulatoryRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc2910DeuVdaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VdaRegulatoryRule.ObjectSet;
-    props: VdaRegulatoryRule.Props;
-    linksType: VdaRegulatoryRule.Links;
-    strictProps: VdaRegulatoryRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'VdaRegulatoryRule';
-    description: 'A self-regulatory rule published by VDA governing motor vehicle manufacturing practices under ISIC 2910.';
-    displayName: 'VDA Regulatory Rule';
+    objectSet: Assoc2910DeuVdaReceipt.ObjectSet;
+    props: Assoc2910DeuVdaReceipt.Props;
+    linksType: Assoc2910DeuVdaReceipt.Links;
+    strictProps: Assoc2910DeuVdaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc2910DeuVdaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-2910-DEU-VDA.';
+    displayName: 'ASSOC-2910-DEU-VDA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,21 +160,24 @@ export interface VdaRegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classificationNode: $ObjectMetadata.Link<IsicClassificationNode, false>;
-      governedOrganizations: $ObjectMetadata.Link<VdaMemberOrganization, true>;
-      overseeingCommittee: $ObjectMetadata.Link<VdaGovernanceCommittee, false>;
-      revisionRecords: $ObjectMetadata.Link<RuleRevisionHistory, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc2910DeuVdaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,21 +187,9 @@ export interface VdaRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,33 +205,39 @@ export interface VdaRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'OntologyVerificationState'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionCount'
+       *   display name: 'ReceiptId'
        */
-      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleBody'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleBody: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RootCid'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'SchemeEntryId'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface VdaRegulatoryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.VdaRegulatoryRule';
+    rid: 'ri.Assoc2910DeuVdaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VdaRegulatoryRule = {
+export const Assoc2910DeuVdaReceipt = {
   type: 'object',
-  apiName: 'VdaRegulatoryRule',
+  apiName: 'Assoc2910DeuVdaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VdaRegulatoryRule',
+    rid: 'ri.Assoc2910DeuVdaReceipt',
   },
-} satisfies VdaRegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as VdaRegulatoryRule;
+} satisfies Assoc2910DeuVdaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc2910DeuVdaReceipt;
